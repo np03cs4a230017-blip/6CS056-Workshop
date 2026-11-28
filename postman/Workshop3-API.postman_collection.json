@@ -1,0 +1,130 @@
+{
+  "info": {
+    "name": "6CS056 Workshop 3 - Training Institute API",
+    "description": "REST API for Students and Courses. Start the app with `php artisan serve`, then run the requests top to bottom. Created IDs are saved automatically.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://127.0.0.1:8000/api" },
+    { "key": "studentId", "value": "1" },
+    { "key": "courseId", "value": "1" }
+  ],
+  "item": [
+    {
+      "name": "Students",
+      "item": [
+        {
+          "name": "Create Student (201)",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+            "pm.collectionVariables.set('studentId', pm.response.json().data.id);"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/students",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice Sharma\",\n  \"email\": \"alice{{$randomInt}}@example.com\",\n  \"phone\": \"9800000000\",\n  \"address\": \"Kathmandu\",\n  \"date_of_birth\": \"2000-05-10\"\n}" }
+          }
+        },
+        {
+          "name": "List Students (200)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/students" }
+        },
+        {
+          "name": "Show Student (200)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/students/{{studentId}}" }
+        },
+        {
+          "name": "Update Student (200)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/students/{{studentId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Alice Updated\",\n  \"email\": \"alice.updated{{$randomInt}}@example.com\",\n  \"phone\": \"9811111111\",\n  \"address\": \"Lalitpur\",\n  \"date_of_birth\": \"2000-05-10\"\n}" }
+          }
+        },
+        {
+          "name": "Create Student - Validation Error (422)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 422', () => pm.response.to.have.status(422));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/students",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"\",\n  \"email\": \"not-an-email\"\n}" }
+          }
+        },
+        {
+          "name": "Show Student - Not Found (404)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/students/99999" }
+        },
+        {
+          "name": "Delete Student (204)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 204', () => pm.response.to.have.status(204));"] } }],
+          "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/students/{{studentId}}" }
+        }
+      ]
+    },
+    {
+      "name": "Courses",
+      "item": [
+        {
+          "name": "Create Course (201)",
+          "event": [{ "listen": "test", "script": { "exec": [
+            "pm.test('Status is 201', () => pm.response.to.have.status(201));",
+            "pm.collectionVariables.set('courseId', pm.response.json().data.id);"
+          ] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Laravel Fundamentals\",\n  \"description\": \"Full-stack web development with Laravel\",\n  \"duration\": 12,\n  \"fee\": 1500.50,\n  \"difficulty\": \"Medium\",\n  \"is_active\": true\n}" }
+          }
+        },
+        {
+          "name": "List Courses (200)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/courses" }
+        },
+        {
+          "name": "Show Course (200)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/courses/{{courseId}}" }
+        },
+        {
+          "name": "Update Course (200)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 200', () => pm.response.to.have.status(200));"] } }],
+          "request": {
+            "method": "PUT",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses/{{courseId}}",
+            "body": { "mode": "raw", "raw": "{\n  \"name\": \"Advanced Laravel\",\n  \"description\": \"APIs, testing and deployment\",\n  \"duration\": 10,\n  \"fee\": 2000,\n  \"difficulty\": \"Hard\",\n  \"is_active\": false\n}" }
+          }
+        },
+        {
+          "name": "Create Course - Validation Error (422)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 422', () => pm.response.to.have.status(422));"] } }],
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Accept", "value": "application/json" }, { "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/courses",
+            "body": { "mode": "raw", "raw": "{\n  \"duration\": 0,\n  \"fee\": -5,\n  \"difficulty\": \"Impossible\"\n}" }
+          }
+        },
+        {
+          "name": "Show Course - Not Found (404)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 404', () => pm.response.to.have.status(404));"] } }],
+          "request": { "method": "GET", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/courses/99999" }
+        },
+        {
+          "name": "Delete Course (204)",
+          "event": [{ "listen": "test", "script": { "exec": ["pm.test('Status is 204', () => pm.response.to.have.status(204));"] } }],
+          "request": { "method": "DELETE", "header": [{ "key": "Accept", "value": "application/json" }], "url": "{{baseUrl}}/courses/{{courseId}}" }
+        }
+      ]
+    }
+  ]
+}

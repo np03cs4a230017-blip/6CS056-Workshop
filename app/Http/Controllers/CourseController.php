@@ -2,9 +2,9 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Course\StoreCourseRequest;
+use App\Http\Requests\Course\UpdateCourseRequest;
 use App\Models\Course;
-use Illuminate\Http\Request;
-use Illuminate\Validation\Rule;
 
 class CourseController extends Controller
 {
@@ -18,9 +18,9 @@ class CourseController extends Controller
         return view('course.create');
     }
 
-    public function store(Request $request)
+    public function store(StoreCourseRequest $request)
     {
-        $course = Course::create($request->validate($this->rules()));
+        $course = Course::create($request->validated());
 
         return redirect()
             ->route('courses.index')
@@ -37,9 +37,9 @@ class CourseController extends Controller
         return view('course.edit', ['course' => $course]);
     }
 
-    public function update(Request $request, Course $course)
+    public function update(UpdateCourseRequest $request, Course $course)
     {
-        $course->update($request->validate($this->rules()));
+        $course->update($request->validated());
 
         return redirect()
             ->route('courses.show', $course)
@@ -53,20 +53,5 @@ class CourseController extends Controller
         return redirect()
             ->route('courses.index')
             ->with('success', 'Course deleted successfully!');
-    }
-
-    /**
-     * Validation rules shared by store() and update().
-     */
-    private function rules(): array
-    {
-        return [
-            'name' => 'required|string|max:255',
-            'description' => 'nullable|string',
-            'duration' => 'required|integer|min:1',
-            'fee' => 'required|numeric|min:0',
-            'difficulty' => ['required', Rule::in(['Easy', 'Medium', 'Hard'])],
-            'is_active' => 'boolean',
-        ];
     }
 }
