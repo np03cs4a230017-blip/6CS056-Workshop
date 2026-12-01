@@ -10,6 +10,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
+// "role" is intentionally NOT fillable, so it can never be set from a form.
 #[Fillable(['name', 'email', 'password'])]
 #[Hidden(['password', 'remember_token'])]
 class User extends Authenticatable
@@ -26,7 +27,21 @@ class User extends Authenticatable
     {
         return [
             'email_verified_at' => 'datetime',
+            // Passwords are always stored as a hash, never as plain text
             'password' => 'hashed',
         ];
+    }
+
+    /**
+     * A user owns many courses.
+     */
+    public function courses()
+    {
+        return $this->hasMany(Course::class);
+    }
+
+    public function isAdmin(): bool
+    {
+        return $this->role === 'admin';
     }
 }

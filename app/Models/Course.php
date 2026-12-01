@@ -22,4 +22,13 @@ class Course extends Model
             'fee' => 'decimal:2',
         ];
     }
+
+    /**
+     * A course belongs to the user who created it.
+     * (user_id is not fillable: the owner is always the logged-in user.)
+     */
+    public function user()
+    {
+        return $this->belongsTo(User::class);
+    }
 }
