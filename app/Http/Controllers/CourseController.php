@@ -21,6 +21,24 @@ class CourseController extends Controller
         return view('course.list', ['courses' => $courses]);
     }
 
+    /**
+     * Search courses by name while preserving role-based scoping.
+     */
+    public function search(Request $request)
+    {
+        $search = trim((string) $request->query('search', ''));
+
+        $query = $request->user()->isAdmin()
+            ? Course::with('user')->latest()
+            : $request->user()->courses()->latest();
+
+        if ($search !== '') {
+            $query->where('name', 'like', "%{$search}%");
+        }
+
+        return response()->json($query->get());
+    }
+
     public function create()
     {
         return view('course.create');

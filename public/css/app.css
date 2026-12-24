@@ -40,6 +40,7 @@ body {
 }
 
 .btn:hover { background: #1d4ed8; }
+.btn:disabled { background: #93c5fd; cursor: not-allowed; }
 .btn:focus-visible, a:focus-visible { outline: 2px solid #93c5fd; outline-offset: 2px; }
 
 .alert { padding: 10px 14px; margin-bottom: 16px; border-radius: 4px; }
@@ -57,9 +58,17 @@ th, td { border: 1px solid #cccccc; padding: 8px; text-align: left; }
 .form-group input[type="date"],
 .form-group input[type="number"],
 .form-group input[type="password"],
+.form-group input[type="search"],
 .form-group select,
 .form-group textarea { width: 100%; max-width: 400px; padding: 6px; }
 .form-group.checkbox label { display: inline; }
 .error { color: #c5221f; font-size: 14px; margin: 4px 0 0; }
 
 .inline-form { display: inline; }
+
+#student-pagination {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 16px;
+}
